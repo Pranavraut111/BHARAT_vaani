@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Indian Flag Inspired Colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 15%;
+
+    /* Saffron (top band) - Primary Brand Color */
+    --primary: 28 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 28 100% 70%;
+
+    /* Green (bottom band) - Secondary Color */
+    --secondary: 140 60% 30%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-glow: 140 60% 40%;
+
+    /* Navy Blue (Ashoka Chakra) - Accent */
+    --accent: 220 80% 25%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 220 80% 35%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 28 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Gradients - Matching the exact tricolor from image.png */
+    --gradient-tricolor: linear-gradient(180deg, 
+      hsl(28 100% 65%) 0%, 
+      hsl(28 90% 75%) 15%, 
+      hsl(0 0% 98%) 35%, 
+      hsl(0 0% 100%) 50%, 
+      hsl(0 0% 98%) 65%, 
+      hsl(140 50% 75%) 85%, 
+      hsl(140 60% 45%) 100%);
+    --gradient-saffron: linear-gradient(135deg, 
+      hsl(28 100% 65%) 0%, 
+      hsl(28 95% 70%) 50%, 
+      hsl(28 90% 75%) 100%);
+    --gradient-green: linear-gradient(135deg, 
+      hsl(140 60% 45%) 0%, 
+      hsl(140 55% 55%) 50%, 
+      hsl(140 50% 65%) 100%);
+    --gradient-chakra: linear-gradient(135deg, hsl(220 80% 25%), hsl(220 80% 35%));
+    
+    /* Background image overlay */
+    --tricolor-bg: url('/tricolor-background.png');
+    
+    /* Shadows with brand colors */
+    --shadow-saffron: 0 10px 40px -10px hsl(28 100% 60% / 0.3);
+    --shadow-green: 0 10px 40px -10px hsl(140 60% 30% / 0.3);
+    --shadow-chakra: 0 10px 40px -10px hsl(220 80% 25% / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+
+    --primary: 28 100% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 28 100% 75%;
+
+    --secondary: 140 50% 35%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-glow: 140 50% 45%;
+
+    --accent: 220 70% 35%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 220 70% 45%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 28 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Custom utility classes for the tricolor theme */
+  .bg-tricolor-pattern {
+    background: var(--gradient-tricolor);
+    position: relative;
+  }
+  
+  .bg-tricolor-pattern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: var(--tricolor-bg);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  
+  /* Enhanced typography for logo and title */
+  .font-display {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  
+  /* Logo glow effect */
+  .logo-glow {
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+  }
+  
+  /* Title text shadow */
+  .title-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
